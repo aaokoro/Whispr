@@ -1,6 +1,5 @@
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { NavigationContainer } from '@react-navigation/native';
 import { AuthProvider } from './src/contexts/AuthContext';
 import { MessageProvider } from './src/contexts/MessageContext';
 import AppNavigator from './src/navigation/AppNavigator';
@@ -10,9 +9,7 @@ const App = () => {
     <SafeAreaProvider>
       <AuthProvider>
         <MessageProvider>
-          <NavigationContainer>
-            <AppNavigator />
-          </NavigationContainer>
+          <AppNavigator />
         </MessageProvider>
       </AuthProvider>
     </SafeAreaProvider>
