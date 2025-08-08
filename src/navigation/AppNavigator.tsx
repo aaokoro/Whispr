@@ -76,7 +76,7 @@ const MainNavigator = () => {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
-          let iconName;
+          let iconName: string = 'circle'; // Default icon
 
           if (route.name === 'Home') {
             iconName = focused ? 'home' : 'home-outline';

@@ -26,7 +26,7 @@ interface MessageContextType {
   unreadCount: number;
   unsendCount: number;
   saveDraft: (recipientId: string, content: string) => Promise<void>;
-  sendMessage: (recipientId: string, content: string, isEncrypted?: boolean) => Promise<void>;
+  sendMessage: (recipientId: string, content: string, isEncrypted?: boolean) => Promise<string>;
   markAsSeen: (messageId: string) => Promise<void>;
   deleteDraft: (draftId: string) => Promise<void>;
   deleteMessage: (messageId: string) => Promise<void>;
