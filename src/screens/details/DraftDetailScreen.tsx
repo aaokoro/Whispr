@@ -16,15 +16,7 @@ import firestore from '@react-native-firebase/firestore';
 import { useAuth } from '../../contexts/AuthContext';
 import { useMessages } from '../../contexts/MessageContext';
 import Icon from 'react-native-vector-icons/Ionicons';
-
-interface DraftDetailScreenProps {
-  route: {
-    params: {
-      draftId: string;
-    };
-  };
-  navigation: any;
-}
+import { DraftDetailScreenProps } from '../../navigation/types';
 
 const DraftDetailScreen: React.FC<DraftDetailScreenProps> = ({ route, navigation }) => {
   const { draftId } = route.params;

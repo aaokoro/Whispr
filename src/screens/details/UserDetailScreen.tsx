@@ -16,15 +16,7 @@ import firestore from '@react-native-firebase/firestore';
 import { useAuth } from '../../contexts/AuthContext';
 import { useMessages } from '../../contexts/MessageContext';
 import Icon from 'react-native-vector-icons/Ionicons';
-
-interface UserDetailScreenProps {
-  route: {
-    params: {
-      userId: string;
-    };
-  };
-  navigation: any;
-}
+import { UserDetailScreenProps } from '../../navigation/types';
 
 const UserDetailScreen: React.FC<UserDetailScreenProps> = ({ route, navigation }) => {
   const { userId } = route.params;

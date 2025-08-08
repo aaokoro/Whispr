@@ -2,6 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { NavigationContainer } from '@react-navigation/native';
 
 // Auth Screens
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -22,50 +23,67 @@ import UserDetailScreen from '../screens/details/UserDetailScreen';
 import { useAuth } from '../contexts/AuthContext';
 import { useMessages } from '../contexts/MessageContext';
 
-const Stack = createNativeStackNavigator();
-const Tab = createBottomTabNavigator();
+// Import navigation types
+import {
+  RootStackParamList,
+  AuthStackParamList,
+  HomeStackParamList,
+  MessagesStackParamList,
+  DraftsStackParamList,
+  ProfileStackParamList,
+  MainTabParamList
+} from './types';
+
+// Create navigators with proper typing
+const RootStack = createNativeStackNavigator<RootStackParamList>();
+const AuthStack = createNativeStackNavigator<AuthStackParamList>();
+const HomeStack = createNativeStackNavigator<HomeStackParamList>();
+const MessagesStack = createNativeStackNavigator<MessagesStackParamList>();
+const DraftsStack = createNativeStackNavigator<DraftsStackParamList>();
+const ProfileStack = createNativeStackNavigator<ProfileStackParamList>();
+const MainTab = createBottomTabNavigator<MainTabParamList>();
 
 const AuthNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="Register" component={RegisterScreen} />
-    </Stack.Navigator>
+    <AuthStack.Navigator screenOptions={{ headerShown: false }}>
+      <AuthStack.Screen name="Login" component={LoginScreen} />
+      <AuthStack.Screen name="Register" component={RegisterScreen} />
+    </AuthStack.Navigator>
   );
 };
 
-const HomeStack = () => {
+const HomeStackNavigator = () => {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="HomeScreen" component={HomeScreen} options={{ title: 'Home' }} />
-      <Stack.Screen name="UserDetail" component={UserDetailScreen} options={{ title: 'User Profile' }} />
-    </Stack.Navigator>
+    <HomeStack.Navigator>
+      <HomeStack.Screen name="HomeScreen" component={HomeScreen} options={{ title: 'Home' }} />
+      <HomeStack.Screen name="UserDetail" component={UserDetailScreen} options={{ title: 'User Profile' }} />
+    </HomeStack.Navigator>
   );
 };
 
-const MessagesStack = () => {
+const MessagesStackNavigator = () => {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="MessagesScreen" component={MessagesScreen} options={{ title: 'Messages' }} />
-      <Stack.Screen name="MessageDetail" component={MessageDetailScreen} options={{ title: 'Message' }} />
-    </Stack.Navigator>
+    <MessagesStack.Navigator>
+      <MessagesStack.Screen name="MessagesScreen" component={MessagesScreen} options={{ title: 'Messages' }} />
+      <MessagesStack.Screen name="MessageDetail" component={MessageDetailScreen} options={{ title: 'Message' }} />
+    </MessagesStack.Navigator>
   );
 };
 
-const DraftsStack = () => {
+const DraftsStackNavigator = () => {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="DraftsScreen" component={DraftsScreen} options={{ title: 'Drafts' }} />
-      <Stack.Screen name="DraftDetail" component={DraftDetailScreen} options={{ title: 'Draft' }} />
-    </Stack.Navigator>
+    <DraftsStack.Navigator>
+      <DraftsStack.Screen name="DraftsScreen" component={DraftsScreen} options={{ title: 'Drafts' }} />
+      <DraftsStack.Screen name="DraftDetail" component={DraftDetailScreen} options={{ title: 'Draft' }} />
+    </DraftsStack.Navigator>
   );
 };
 
-const ProfileStack = () => {
+const ProfileStackNavigator = () => {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="ProfileScreen" component={ProfileScreen} options={{ title: 'Profile' }} />
-    </Stack.Navigator>
+    <ProfileStack.Navigator>
+      <ProfileStack.Screen name="ProfileScreen" component={ProfileScreen} options={{ title: 'Profile' }} />
+    </ProfileStack.Navigator>
   );
 };
 
@@ -73,7 +91,7 @@ const MainNavigator = () => {
   const { unreadCount, unsendCount } = useMessages();
 
   return (
-    <Tab.Navigator
+    <MainTab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
           let iconName: string = 'circle'; // Default icon
@@ -92,23 +110,23 @@ const MainNavigator = () => {
         },
       })}
     >
-      <Tab.Screen name="Home" component={HomeStack} />
-      <Tab.Screen
+      <MainTab.Screen name="Home" component={HomeStackNavigator} />
+      <MainTab.Screen
         name="Messages"
-        component={MessagesStack}
+        component={MessagesStackNavigator}
         options={{
           tabBarBadge: unreadCount > 0 ? unreadCount : undefined
         }}
       />
-      <Tab.Screen
+      <MainTab.Screen
         name="Drafts"
-        component={DraftsStack}
+        component={DraftsStackNavigator}
         options={{
           tabBarBadge: unsendCount > 0 ? unsendCount : undefined
         }}
       />
-      <Tab.Screen name="Profile" component={ProfileStack} />
-    </Tab.Navigator>
+      <MainTab.Screen name="Profile" component={ProfileStackNavigator} />
+    </MainTab.Navigator>
   );
 };
 
@@ -121,13 +139,15 @@ const AppNavigator = () => {
   }
 
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {user ? (
-        <Stack.Screen name="Main" component={MainNavigator} />
-      ) : (
-        <Stack.Screen name="Auth" component={AuthNavigator} />
-      )}
-    </Stack.Navigator>
+    <NavigationContainer>
+      <RootStack.Navigator screenOptions={{ headerShown: false }}>
+        {user ? (
+          <RootStack.Screen name="Main" component={MainNavigator} />
+        ) : (
+          <RootStack.Screen name="Auth" component={AuthNavigator} />
+        )}
+      </RootStack.Navigator>
+    </NavigationContainer>
   );
 };
 

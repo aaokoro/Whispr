@@ -12,15 +12,7 @@ import firestore from '@react-native-firebase/firestore';
 import { useAuth } from '../../contexts/AuthContext';
 import { useMessages } from '../../contexts/MessageContext';
 import Icon from 'react-native-vector-icons/Ionicons';
-
-interface MessageDetailScreenProps {
-  route: {
-    params: {
-      messageId: string;
-    };
-  };
-  navigation: any;
-}
+import { MessageDetailScreenProps } from '../../navigation/types';
 
 const MessageDetailScreen: React.FC<MessageDetailScreenProps> = ({ route, navigation }) => {
   const { messageId } = route.params;
@@ -185,7 +177,10 @@ const MessageDetailScreen: React.FC<MessageDetailScreenProps> = ({ route, naviga
               </Text>
               <TouchableOpacity
                 style={styles.visibilityButton}
-                onPress={() => navigation.navigate('Profile')}
+                onPress={() => {
+                  // Navigate to the Profile tab
+                  navigation.getParent()?.navigate('Profile');
+                }}
               >
                 <Text style={styles.visibilityButtonText}>
                   Go to Settings
